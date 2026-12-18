@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { ConnectionError, LenzaError, errorFor } from './errors.js';
 import type { Meta } from './types.gen.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const DEFAULT_BASE_URL = 'https://api.lenza.com.br/v1';
 
 export interface LenzaOptions {

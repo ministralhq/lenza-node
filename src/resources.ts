@@ -32,7 +32,11 @@ import type {
   FinanceEntriesListParams,
   FinanceEntry,
   Quote,
+  QuoteInput,
+  QuoteLink,
+  QuoteSendInput,
   QuotesListParams,
+  QuoteUpdateInput,
   RemindInput,
   WebhookEndpoint,
   WebhookEndpointCreated,
@@ -77,6 +81,26 @@ export class Quotes extends Resource {
   }
   retrieve(quoteId: number, options?: RequestOptions): Promise<Quote> {
     return this.http.request('GET', `/quotes/${id(quoteId)}`, options);
+  }
+  /** Creates the proposal as a draft. Items from the catalog (`service_id`) or free (`name` + `unit_price_cents`). */
+  create(body: QuoteInput, options?: RequestOptions): Promise<Quote> {
+    return this.http.request('POST', '/quotes', { ...options, body });
+  }
+  /** Changes only the fields sent; `items` replaces the whole list. */
+  update(quoteId: number, body: QuoteUpdateInput, options?: RequestOptions): Promise<Quote> {
+    return this.http.request('PATCH', `/quotes/${id(quoteId)}`, { ...options, body });
+  }
+  /** Moves the proposal to the panel's trash. */
+  delete(quoteId: number, options?: RequestOptions): Promise<Deleted> {
+    return this.http.request('DELETE', `/quotes/${id(quoteId)}`, options);
+  }
+  /** E-mails the proposal to the client (PDF and link) and marks it as sent. With `to`, a test send to that address. */
+  send(quoteId: number, body: QuoteSendInput = {}, options?: RequestOptions): Promise<Quote> {
+    return this.http.request('POST', `/quotes/${id(quoteId)}/send`, { ...options, body });
+  }
+  /** The public link the client opens to read, approve or refuse. */
+  link(quoteId: number, options?: RequestOptions): Promise<QuoteLink> {
+    return this.http.request('POST', `/quotes/${id(quoteId)}/link`, options);
   }
 }
 
