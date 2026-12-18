@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      # Trusted Publishing (sem chave) precisa do npm 11.5.1 ou mais novo.
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm publish --access public --provenance
         env:
