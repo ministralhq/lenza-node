@@ -32,6 +32,7 @@ import type {
   FinanceEntriesListParams,
   FinanceEntry,
   Quote,
+  QuoteDuplicateInput,
   QuoteInput,
   QuoteLink,
   QuoteSendInput,
@@ -95,6 +96,11 @@ export class Quotes extends Resource {
     return this.http.request('DELETE', `/quotes/${id(quoteId)}`, options);
   }
   /** E-mails the proposal to the client (PDF and link) and marks it as sent. With `to`, a test send to that address. */
+  /** "Criar a partir desta": a new draft with the items, values and conditions of the original. Change the client and title in `body`. */
+  duplicate(quoteId: number, body: QuoteDuplicateInput = {}, options?: RequestOptions): Promise<Quote> {
+    return this.http.request('POST', `/quotes/${id(quoteId)}/duplicate`, { ...options, body });
+  }
+
   send(quoteId: number, body: QuoteSendInput = {}, options?: RequestOptions): Promise<Quote> {
     return this.http.request('POST', `/quotes/${id(quoteId)}/send`, { ...options, body });
   }

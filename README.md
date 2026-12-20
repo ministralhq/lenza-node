@@ -33,7 +33,7 @@ Sem argumento, o SDK lê a chave da variável de ambiente `LENZA_API_KEY`. Em Co
 | --- | --- |
 | `lenza.me()` | A chave em uso: empresa, escopos, teste ou produção |
 | `lenza.clients` | `list`, `listAll`, `retrieve`, `create`, `update` |
-| `lenza.quotes` | `list`, `listAll`, `retrieve`, `create`, `update`, `delete`, `send`, `link` |
+| `lenza.quotes` | `list`, `listAll`, `retrieve`, `create`, `update`, `duplicate`, `delete`, `send`, `link` |
 | `lenza.contracts` | `list`, `listAll`, `retrieve` |
 | `lenza.financeEntries` | `list`, `listAll`, `retrieve` |
 | `lenza.envelopes` | `list`, `listAll`, `retrieve`, `create`, `download`, `send`, `remind`, `cancel`, `channels`, `downloadAttachment`, `embedUrl`, `auditTrail`, `certificate` (bytes do PDF), `icpFile`, `retrievePayment`, `setPayment`, `removePayment` |
@@ -69,7 +69,15 @@ console.log(sent.status, sent.public_url); // 'sent', 'https://app.lenza.com.br/
 const { url } = await lenza.quotes.link(quote.id);
 ```
 
-Valores em centavos. A proposta nasce em rascunho; a resposta do cliente chega no webhook `quote.status_changed`.
+Valores em centavos. A proposta nasce em rascunho; a resposta do cliente chega nos webhooks `quote.accepted` ou
+`quote.declined` (e `quote.status_changed`, em toda mudança).
+
+Para começar outra parecida, para outro cliente:
+
+```ts
+const copy = await lenza.quotes.duplicate(quote.id, { client_id: 412, title: 'Identidade visual — Grupo Atlas' });
+const recent = await lenza.quotes.list({ status: 'sent', q: 'identidade', created_since: '2027-01-01' });
+```
 
 ## Enviar um documento para assinatura
 

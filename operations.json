@@ -11,6 +11,7 @@
     "POST /quotes": "quotes.create",
     "PATCH /quotes/{id}": "quotes.update",
     "DELETE /quotes/{id}": "quotes.delete",
+    "POST /quotes/{id}/duplicate": "quotes.duplicate",
     "POST /quotes/{id}/send": "quotes.send",
     "POST /quotes/{id}/link": "quotes.link",
     "GET /contracts": "contracts.list",

@@ -171,7 +171,7 @@ test('ids are escaped in paths, delete uses DELETE', async () => {
   assert.equal(calls[1].url, 'https://api.lenza.com.br/v1/events/evt_a%2Fb');
 });
 
-test('quotes: create, update, send, link and delete', async () => {
+test('quotes: create, update, duplicate, send, link and delete', async () => {
   const { fetch, calls } = mockFetch({ status: 201, body: { object: 'quote', id: 812, status: 'draft', total_cents: 300000 } });
   const lenza = new Lenza(KEY, { fetch });
   const quote = await lenza.quotes.create({
@@ -182,6 +182,7 @@ test('quotes: create, update, send, link and delete', async () => {
   });
   assert.equal(quote.id, 812);
   await lenza.quotes.update(812, { discount_percent: 10, status: 'approved' });
+  await lenza.quotes.duplicate(812, { client_id: 412, title: 'Identidade visual — Grupo Atlas' });
   await lenza.quotes.send(812);
   await lenza.quotes.send(812, { to: 'ana@estudionorte.example' });
   await lenza.quotes.link(812);
@@ -190,6 +191,7 @@ test('quotes: create, update, send, link and delete', async () => {
   assert.deepEqual(calls.map((c) => `${c.method} ${new URL(c.url).pathname}`), [
     'POST /v1/quotes',
     'PATCH /v1/quotes/812',
+    'POST /v1/quotes/812/duplicate',
     'POST /v1/quotes/812/send',
     'POST /v1/quotes/812/send',
     'POST /v1/quotes/812/link',
@@ -197,8 +199,9 @@ test('quotes: create, update, send, link and delete', async () => {
   ]);
   assert.equal(JSON.parse(calls[0].body).items[1].unit_price_cents, 45000);
   assert.deepEqual(JSON.parse(calls[1].body), { discount_percent: 10, status: 'approved' });
-  assert.deepEqual(JSON.parse(calls[3].body), { to: 'ana@estudionorte.example' });
-  for (const c of calls.slice(0, 5)) assert.match(c.headers['Idempotency-Key'], /^[0-9a-f-]{36}$/);
+  assert.deepEqual(JSON.parse(calls[2].body), { client_id: 412, title: 'Identidade visual — Grupo Atlas' });
+  assert.deepEqual(JSON.parse(calls[4].body), { to: 'ana@estudionorte.example' });
+  for (const c of calls.slice(0, 6)) assert.match(c.headers['Idempotency-Key'], /^[0-9a-f-]{36}$/);
 });
 
 test('envelope extras: remind with a body, channels, attachments and embedded signing', async () => {

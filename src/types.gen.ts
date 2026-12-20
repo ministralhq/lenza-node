@@ -250,6 +250,15 @@ export type QuoteSendInput = {
   to?: string;
 };
 
+export type QuoteDuplicateInput = {
+  /** Cliente da cópia. Sem ele, o mesmo da original; `null` deixa sem cliente */
+  client_id?: number | null;
+  /** Título da cópia. Sem ele, o mesmo da original */
+  title?: string;
+  /** Validade da cópia. Sem ela, 15 dias a partir de hoje */
+  validity?: string | null;
+};
+
 export type QuoteLink = {
   object: "quote_link";
   quote_id: number;
@@ -624,7 +633,7 @@ export type Event = {
   /** evt_… */
   id: string;
   object: "event";
-  type: "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid";
+  type: "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.sent" | "quote.accepted" | "quote.declined" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid";
   created_at: string | null;
   /** false nos eventos de teste */
   livemode: boolean;
@@ -1056,7 +1065,7 @@ export type WebhookEndpointInput = {
   /** HTTPS público */
   url: string;
   description?: string;
-  events: Array<"*" | "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid">;
+  events: Array<"*" | "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.sent" | "quote.accepted" | "quote.declined" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid">;
 };
 
 /** Query parameters of GET /clients. */
@@ -1081,6 +1090,12 @@ export interface QuotesListParams {
   status?: string;
   /** Cliente */
   client_id?: string;
+  /** Busca no número, no título e no nome do projeto */
+  q?: string;
+  /** Criadas desde (data ou data e hora ISO) */
+  created_since?: string;
+  /** Criadas até (data ou data e hora ISO) */
+  created_until?: string;
   /** Só o que mudou desde (data ou data e hora ISO) */
   updated_since?: string;
   page?: number;
@@ -1180,4 +1195,4 @@ export interface WebhookEndpointsListParams {
 }
 
 /** Every webhook event type the API can send. */
-export type EventType = "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid";
+export type EventType = "envelope.created" | "envelope.sent" | "envelope.viewed" | "envelope.signed" | "envelope.refused" | "envelope.approved" | "signer.attachment_uploaded" | "envelope.review_requested" | "envelope.completed" | "envelope.signed_file_ready" | "envelope.canceled" | "envelope.expired" | "signer.message_failed" | "envelope.payment_paid" | "signer.icp_signed" | "signer.pix_verified" | "terms.accepted" | "client.created" | "client.updated" | "client.deleted" | "quote.created" | "quote.sent" | "quote.accepted" | "quote.declined" | "quote.status_changed" | "quote.deleted" | "contract.created" | "contract.status_changed" | "finance_entry.paid";
